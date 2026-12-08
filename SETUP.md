@@ -50,7 +50,7 @@ docker compose up -d db
 
 ## 3. Load the data
 
-Open [notebooks/db/import_to_db.ipynb](notebooks/db/import_to_db.ipynb) in VS Code, choose the `.venv` Python kernel, and run its cells in order. Set the notebook working directory to `notebooks`.
+Open [notebooks/db/import_to_db.ipynb](notebooks/db/import_to_db.ipynb) in VS Code, choose the `.venv` Python kernel, and run its cells in order. The notebook finds the project and data folders automatically.
 
 Then run [notebooks/db/db_connection_check.ipynb](notebooks/db/db_connection_check.ipynb) to confirm the connection and display a few product rows.
 
