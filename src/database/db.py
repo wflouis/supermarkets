@@ -12,9 +12,9 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 user = os.environ['DB_USER']
 password = os.environ['DB_PASSWORD']
-host = "127.0.0.1"
-port = 5432
-database = "supermarkets"
+host = os.getenv("DB_HOST", "localhost")
+port = int(os.getenv("DB_PORT", "5432"))
+database = os.getenv("DB_NAME", "supermarkets")
 
 def get_connection():
     engine = create_engine(
