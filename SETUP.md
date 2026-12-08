@@ -1,46 +1,70 @@
 # Set up data for analysis
 
-Follow these steps from the project folder. You need Python and Docker Desktop.
+Follow these steps from the project folder. You need Python and Docker Desktop. Choose the commands for your terminal.
 
 ## 1. Install Python packages
 
-In PowerShell:
+Create a virtual environment (same command in either terminal):
+
+```sh
+python -m venv .venv
+```
+
+Activate it, then install the packages.
+
+**PowerShell:**
 
 ```powershell
-py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt ipykernel
+python -m pip install -r requirements.txt ipykernel
+```
+
+**Git Bash:**
+
+```bash
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt ipykernel
 ```
 
 ## 2. Start the database
+
+Copy the example environment file.
+
+**PowerShell:**
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Set `DB_USER=DA_team` and `DB_PASSWORD=DataAnalytics` in `.env`, then start PostgreSQL:
+**Git Bash:**
 
-```powershell
+```bash
+cp .env.example .env
+```
+
+In `.env`, set `DB_USER=DA_team` and `DB_PASSWORD=DataAnalytics`. Then start PostgreSQL (same command in either terminal):
+
+```sh
 docker compose up -d db
 ```
 
 ## 3. Load the data
 
-Open [import_to_db.ipynb](../notebooks/import_to_db.ipynb) in VS Code, choose the `.venv` Python kernel, and run its cells in order. Set the notebook working directory to `notebooks`.
+Open [notebooks/db/import_to_db.ipynb](notebooks/db/import_to_db.ipynb) in VS Code, choose the `.venv` Python kernel, and run its cells in order. Set the notebook working directory to `notebooks`.
 
-Then run [db_connection_check.ipynb](../notebooks/db_connection_check.ipynb) to confirm the connection and display a few product rows.
+Then run [notebooks/db/db_connection_check.ipynb](notebooks/db/db_connection_check.ipynb) to confirm the connection and display a few product rows.
 
-**Warning:** the notebook recreates its database tables, deleting any existing data. The import notebook has not been verified end-to-end, so check the cell outputs for errors.
+**Warning:** the import notebook recreates its database tables, deleting any existing data. The notebook has not been verified end-to-end, so check the cell outputs for errors.
 
 ## 4. Run SQL
 
-Connect to the database in a SQL client, or open a terminal:
+Connect to the database in a SQL client, or run this in either terminal:
 
-```powershell
+```sh
 docker compose exec db psql -U DA_team -d supermarkets
 ```
 
-Example query—price by retailer and Nutri-Score, with grams and millilitres kept separate:
+Example query—price by retailer and Nutri-Score, keeping grams and millilitres separate:
 
 ```sql
 SELECT p.retailer_id, p.price_per_100_unit, n.nutriscore_grade,
@@ -52,4 +76,4 @@ GROUP BY p.retailer_id, p.price_per_100_unit, n.nutriscore_grade
 ORDER BY p.retailer_id, p.price_per_100_unit, n.nutriscore_grade;
 ```
 
-Use `category_common` for comparisons between retailers. Stop PostgreSQL when finished with `docker compose stop db`. The prepared files are in `data/processed/`; see [README.md](../README.md) for field meanings and limitations.
+Use `category_common` to compare products across retailers. Stop PostgreSQL when finished with `docker compose stop db`. See [README.md](README.md) for field meanings and limitations.
