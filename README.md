@@ -95,11 +95,12 @@ Every filter and its row count is documented in `docs/` (see below).
 |---|---|---|---|
 | Collection | `src/collection/` | Download OFF, scrape Aldi and Volgshop, download Open Prices | done |
 | Data preparation | `src/processing/` and source-specific cleaning in `src/collection/` | Clean retailer catalogues, match products across sources, add derived fields, build `products_matched` | done |
-| Database | `sql/`, `src/database/` | Load into PostgreSQL | to do |
-| Exploration | `notebooks/04_eda.ipynb` | Distributions, missingness, correlations, category breakdowns, origin | to do |
-| Modelling | `notebooks/05_modeling.ipynb` | Regression, k-means, hypothesis tests, evaluation | to do |
+| Database | `sql/`, `src/database/` | Load into PostgreSQL | configured; verify with `notebooks/db/import_to_db.ipynb` |
+| Exploration | `notebooks/analysis/01_eda.ipynb` | Distributions, missingness, correlations, category breakdowns, origin | implemented |
+| Modelling | `notebooks/analysis/02_modeling.ipynb` | Regression, k-means, hypothesis tests, evaluation | implemented |
+| Secondary analysis | `notebooks/analysis/03_price_per_100kcal.ipynb` | Price per 100 kcal and nutritional-quality correlations | implemented |
 
-Collection means obtaining records from each source. Processing covers the preparation after collection: it cleans the retailer catalogues, matches and joins the source tables, then adds derived fields. Some source-specific cleaning remains alongside its download code in `collection/`. Processing builds the dataset for analysis; it does not mean exploratory analysis or statistical modeling is finished. Those analyses are still to do in notebooks.
+Collection means obtaining records from each source. Processing covers the preparation after collection: it cleans the retailer catalogues, matches and joins the source tables, then adds derived fields. Some source-specific cleaning remains alongside its download code in `collection/`. The analysis notebooks query the PostgreSQL tables; rerun them after verifying that the current database import is complete.
 
 For setup instructions and a quick start with `products_matched`, see [`docs/analysis_setup.md`](docs/analysis_setup.md).
 The planned analysis stages, model specifications, robustness checks and rubric mapping

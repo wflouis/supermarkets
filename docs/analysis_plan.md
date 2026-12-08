@@ -72,20 +72,20 @@ is limited and the origin fields do not have identical meanings.
 - Retain the relational design in `sql/schema.sql`: retailer/product facts, nutrition,
   retailers and OFF enrichment linked by documented keys. Check referential integrity,
   uniqueness and row counts after loading.
-- **Rubric compliance:** the minimum-requirement text explicitly names SQLite, while its
-  extra-credit criterion requests PostgreSQL or a similar database and excludes SQLite.
-  To satisfy both literally, use SQLite for the minimum database deliverable and retain
-  PostgreSQL as the additional implementation; run representative joins and aggregations
-  from Python against both and document the difference. If the lecturer confirms that
-  PostgreSQL alone satisfies the minimum, document that confirmation and avoid duplicate
-  storage work. The current repository setup is PostgreSQL-oriented, so this decision is
-  an early checkpoint, not an assumption.
-- Execute SQL from Python (SQLAlchemy or the existing project database helpers): examples
-  include product counts by retailer/category, mean and median price by retailer/grade,
-  missing nutrition/origin counts, and row counts before and after joins. Keep SQL results
-  and reconciliation checks in the database/import notebook or EDA notebook.
+- **Database choice:** use the project's PostgreSQL database as the sole analysis database,
+  with SQL joins, aggregations and filters executed from Python via SQLAlchemy. Do not use
+  SQLite. PostgreSQL satisfies the additional PostgreSQL criterion and is the existing
+  repository setup. The rubric's minimum-requirement text separately says SQLite; this
+  conflicts with the user's explicit no-SQLite instruction and cannot be literally met at
+  the same time. Confirm with the lecturer that PostgreSQL is accepted in place of SQLite;
+  otherwise this remains a documented compliance risk.
+- Execute SQL from Python using the existing database helpers: product counts by
+  retailer/category, mean/median prices by retailer/grade, missing nutrition/origin counts,
+  and row counts before/after joins. Use SQL as the source for analysis datasets and for
+  database-side summaries; use Python only for visualisation and statistical/modeling
+  methods not natively provided by PostgreSQL.
 
-### 3. Exploratory data analysis — planned `notebooks/04_eda.ipynb`
+### 3. Exploratory data analysis — `notebooks/analysis/01_eda.ipynb`
 
 1. **Dataset overview:** row-count funnel; retailer/source/date coverage; match, nutrition,
    Nutri-Score and category-source coverage; missingness matrix/table.
@@ -104,7 +104,16 @@ is limited and the origin fields do not have identical meanings.
    informative titles/captions, accessible colours and source notes. Avoid 3-D charts and
    unexplained abbreviations.
 
-### 4. Statistical tests and modelling — planned `notebooks/05_modeling.ipynb`
+**Secondary energy-normalised analysis:** `notebooks/analysis/03_price_per_100kcal.ipynb`
+converts each product's observed price and energy density to CHF per 100 kcal, then
+correlates that outcome with the numeric Nutri-Score and individual nutrient values.
+Report pooled and separate g/ml results, sample sizes, Pearson and Spearman coefficients,
+and p-values. Treat this as exploratory: the Nutri-Score includes energy, which is also the
+denominator of the price-per-kcal outcome, so mathematical coupling is possible; the
+ratios are skewed for very low-energy products; simple correlations do not control for
+retailer or category.
+
+### 4. Statistical tests and modelling — `notebooks/analysis/02_modeling.ipynb`
 
 #### Primary regression for H1 and H2
 
@@ -187,9 +196,9 @@ expected/planned; do not present future analyses as completed findings.
 |---|---|
 | Group-collected data | Collection scripts, source/API description, dated snapshots and provenance |
 | At least two sources and documented integration | Integration diagram, join keys, match validation and row-count funnel |
-| SQLite and SQL from Python; PostgreSQL bonus | Reproducible database load plus Python-executed joins/aggregations (subject to the decision above) |
-| Rich EDA | `04_eda.ipynb`, descriptive tables, missingness and labelled figures |
-| Regression/classification beyond prediction | `05_modeling.ipynb`, H1/H2/H3 comparisons and retailer/category interpretation |
+| PostgreSQL and SQL from Python | Reproducible PostgreSQL load plus Python-executed SQL joins/aggregations; see the SQLite wording conflict above |
+| Rich EDA | `notebooks/analysis/01_eda.ipynb`, SQL descriptive tables, missingness and labelled figures |
+| Regression/classification beyond prediction | `notebooks/analysis/02_modeling.ipynb`, H1/H2/H3 comparisons and retailer/category interpretation |
 | Model evaluation and interpretation | Held-out metrics, diagnostics, uncertainty and plain-language conclusions |
 | Required statistical methods and extra credit | Chi-squared, ANOVA, correlation with p-values/effect sizes; k-means; PostgreSQL |
 | AI-use documentation | Continue `docs/ai_usage.md`; record prompts/tasks, useful output, errors, corrections, advantages and disadvantages, including presentation/code assistance |
@@ -198,8 +207,9 @@ expected/planned; do not present future analyses as completed findings.
 
 ## Immediate checkpoints
 
-1. Confirm with the lecturer whether PostgreSQL can count for the SQLite minimum; otherwise
-   plan the SQLite companion implementation.
+1. Confirm with the lecturer whether PostgreSQL is accepted in place of the literal SQLite
+  minimum. The notebooks follow the PostgreSQL-only instruction; this criterion remains a
+  compliance risk unless the lecturer confirms the substitution.
 2. Confirm team names/roles and review the match-review sample and rule-based category
    decisions as a team.
 3. Reconcile dataset formats/counts in README and setup instructions with the files
