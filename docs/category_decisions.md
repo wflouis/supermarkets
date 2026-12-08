@@ -1,8 +1,8 @@
 # Common category across shops: decisions
 
-Script: [`src/categories.py`](../src/categories.py) · Applied in
-[`src/matching.py`](../src/matching.py) when `products_matched` is built (M13 of
-[`matching_decisions.md`](matching_decisions.md)) · Validation: `python src/categories.py validate`
+Script: [`src/processing/categories.py`](../src/processing/categories.py) · Applied in
+[`src/processing/matching.py`](../src/processing/matching.py) when `products_matched` is built (M13 of
+[`matching_decisions.md`](matching_decisions.md)) · Validation: `python -m src.processing.categories validate`
 
 The identifiers (K1, K2…) belong to this document.
 

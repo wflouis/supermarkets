@@ -4,7 +4,7 @@ Products matched to OFF keep OFF's PNNS group. The others (mostly Volgshop) get 
 keyword rules on the product name (German, French, Italian), and else from the shop's
 own sub-category. matching.py calls add_category() when it builds products_matched.
 
-    python src/categories.py validate   # rules vs OFF's PNNS group
+    python -m src.processing.categories validate   # rules vs OFF's PNNS group
 
 Rules (K1, K2, ...) are justified in docs/category_decisions.md.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_DIR = ROOT / "data" / "processed"
 
 BEV, CER, COMP, FAT, FME, FV, DAIRY, SALTY, SUGARY = (

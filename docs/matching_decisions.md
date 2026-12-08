@@ -1,6 +1,6 @@
 # Matching shops ↔ Open Food Facts, and the combined table: decisions
 
-Script: [`src/matching.py`](../src/matching.py) · Results in
+Script: [`src/processing/matching.py`](../src/processing/matching.py) · Results in
 `data/processed/matches.parquet` (best OFF candidate per Aldi/Volgshop product, with score)
 and `data/processed/products_matched.parquet` (one row per product of every chain: price,
 nutrition, Nutri-Score, common category). Manual review sample:

@@ -6,8 +6,8 @@
                                    data/processed/retail_metadata.json      snapshot provenance
 
 Usage:
-    python src/retail_cleaning.py            # both shops
-    python src/retail_cleaning.py aldi
+    python -m src.processing.retail_cleaning            # both shops
+    python -m src.processing.retail_cleaning aldi
 
 Every rule is justified in docs/retail_cleaning_decisions.md. The rule ids in the
 comments (C1, F1, ...) refer to that document. C rules transform and never remove
@@ -25,9 +25,9 @@ from pathlib import Path
 
 import duckdb
 
-from scraping import _write_parquet, parse_volg_nutrition
+from src.collection.scraping import _write_parquet, parse_volg_nutrition
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 LOG_PATH = PROCESSED_DIR / "retail_cleaning_log.csv"

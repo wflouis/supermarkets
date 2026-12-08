@@ -225,14 +225,14 @@ WHERE n.nutriscore_grade IS NOT NULL AND p.category_id IS NOT NULL;
 ## 5. Jak data znovu vygenerovat
 
 ```bash
-python src/openfoodfacts.py all             # OFF: stažení, švýcarský výběr, čištění
-python src/scraping.py all                  # Aldi a Volgshop
-python src/retail_cleaning.py               # čištění katalogů obchodů
-python src/openfoodfacts.py aldi-ext        # německé/rakouské záznamy OFF pro Aldi
-python src/scraping.py aldi-details         # složení produktů Aldi
-python src/openprices.py all                # ceny Migros/Coop/Lidl/Denner
-python src/openfoodfacts.py openprices-ext  # záznamy OFF pro EAN z Open Prices
-python src/matching.py                      # párování + products_matched (Nutri-Score, kategorie)
+python -m src.collection.openfoodfacts all             # OFF: stažení, švýcarský výběr, čištění
+python -m src.collection.scraping all                  # Aldi a Volgshop
+python -m src.processing.retail_cleaning              # čištění katalogů obchodů
+python -m src.collection.openfoodfacts aldi-ext        # německé/rakouské záznamy OFF pro Aldi
+python -m src.collection.scraping aldi-details         # složení produktů Aldi
+python -m src.collection.openprices all                # ceny Migros/Coop/Lidl/Denner
+python -m src.collection.openfoodfacts openprices-ext  # záznamy OFF pro EAN z Open Prices
+python -m src.processing.matching                      # párování + products_matched (Nutri-Score, kategorie)
 ```
 
 Pozor: OFF se mění každý den, takže nové stažení nedá přesně stejná čísla. Snapshoty, které
@@ -321,7 +321,7 @@ Podrobnosti a zdůvodnění jsou v `docs/*_decisions.md` (anglicky). Tady je to 
 - **Nespárované produkty Aldi** (1 304) mají cenu, ale nemají výživu ani Nutri-Score. Do
   analýzy H1/H2 nevstupují, ale v databázi je klidně měj.
 - **Ještě to musí zkontrolovat tým:** soubor `match_review_sample.csv` s ruční kontrolou párů
-  (sloupce `correct` a `comment` jsou prázdné) a seznamy klíčových slov v `src/categories.py`
-  a `src/nutriscore.py`. Zatím je kontroloval jen Claude Code.
+  (sloupce `correct` a `comment` jsou prázdné) a seznamy klíčových slov v `src/processing/categories.py`
+  a `src/processing/nutriscore.py`. Zatím je kontroloval jen Claude Code.
 
 Kdyby něco nebylo jasné, napiš mi.

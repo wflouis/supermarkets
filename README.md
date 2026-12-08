@@ -89,16 +89,17 @@ Every filter and its row count is documented in `docs/` (see below).
 
 ---
 
-## Analysis pipeline
+## Data pipeline
 
 | Stage | Where | What happens | Status |
 |---|---|---|---|
-| Collection | `src/openfoodfacts.py`, `src/scraping.py`, `src/openprices.py` | Download OFF, scrape Aldi and Volgshop, download Open Prices | done |
-| Cleaning | `src/openfoodfacts.py`, `src/retail_cleaning.py`, `src/openprices.py` | Filters and transformations, each logged with before/after counts | done |
-| Integration | `src/matching.py` (+ `nutriscore.py`, `categories.py`) | Match to OFF, compute missing Nutri-Scores, common category → `products_matched` | done |
-| Database | `sql/`, `src/db.py` | Load into PostgreSQL | to do |
+| Collection | `src/collection/` | Download OFF, scrape Aldi and Volgshop, download Open Prices | done |
+| Data preparation | `src/processing/` and source-specific cleaning in `src/collection/` | Clean retailer catalogues, match products across sources, add derived fields, build `products_matched` | done |
+| Database | `sql/`, `src/database/` | Load into PostgreSQL | to do |
 | Exploration | `notebooks/04_eda.ipynb` | Distributions, missingness, correlations, category breakdowns, origin | to do |
 | Modelling | `notebooks/05_modeling.ipynb` | Regression, k-means, hypothesis tests, evaluation | to do |
+
+Collection means obtaining records from each source. Processing covers the preparation after collection: it cleans the retailer catalogues, matches and joins the source tables, then adds derived fields. Some source-specific cleaning remains alongside its download code in `collection/`. Processing builds the dataset for analysis; it does not mean exploratory analysis or statistical modeling is finished. Those analyses are still to do in notebooks.
 
 ### Methods
 
@@ -157,14 +158,9 @@ The rule identifiers in these documents (F1, C1, M1…) appear as comments in th
 .
 ├── notebooks/            # EDA and modelling, in execution order
 ├── src/
-│   ├── openfoodfacts.py  # OFF download, Swiss extract, cleaning (+ DE/AT and Open Prices extensions)
-│   ├── scraping.py       # Aldi and Volgshop scrapers
-│   ├── retail_cleaning.py
-│   ├── openprices.py     # Open Prices download and cleaning
-│   ├── matching.py       # matching to OFF, builds products_matched
-│   ├── nutriscore.py     # Nutri-Score 2023 algorithm and validation
-│   ├── categories.py     # common PNNS category and validation
-│   └── db.py             # PostgreSQL connection (to do)
+│   ├── collection/       # scraping.py, openfoodfacts.py, openprices.py
+│   ├── processing/       # retail_cleaning.py, matching.py, nutriscore.py, categories.py
+│   └── database/         # db.py, PostgreSQL connection helpers
 ├── data/
 │   ├── raw/              # snapshots: versioned parquet extracts; large dumps and API logs gitignored
 │   └── processed/        # cleaned tables, products_matched, cleaning logs, metadata
@@ -191,14 +187,14 @@ The processed data is in the repository, so the notebooks can be run directly. T
 rebuild it from scratch (the OFF download is ~1.5 GB):
 
 ```bash
-python src/openfoodfacts.py all             # OFF: download, Swiss extract, cleaning
-python src/scraping.py all                  # Aldi and Volgshop
-python src/retail_cleaning.py               # shop catalogue cleaning
-python src/openfoodfacts.py aldi-ext        # German/Austrian OFF entries for Aldi brands
-python src/scraping.py aldi-details         # Aldi ingredient lists
-python src/openprices.py all                # Migros/Coop/Lidl/Denner prices
-python src/openfoodfacts.py openprices-ext  # OFF entries for Open Prices EANs
-python src/matching.py                      # matching + products_matched
+python -m src.collection.openfoodfacts all             # OFF: download, Swiss extract, cleaning
+python -m src.collection.scraping all                  # Aldi and Volgshop
+python -m src.processing.retail_cleaning              # shop catalogue cleaning
+python -m src.collection.openfoodfacts aldi-ext        # German/Austrian OFF entries for Aldi brands
+python -m src.collection.scraping aldi-details         # Aldi ingredient lists
+python -m src.collection.openprices all                # Migros/Coop/Lidl/Denner prices
+python -m src.collection.openfoodfacts openprices-ext  # OFF entries for Open Prices EANs
+python -m src.processing.matching                      # matching + products_matched
 ```
 
 ---

@@ -1,7 +1,7 @@
 # Aldi and Volgshop: cleaning decisions
 
-Scripts: [`src/scraping.py`](../src/scraping.py) (download) and
-[`src/retail_cleaning.py`](../src/retail_cleaning.py) (cleaning) · Reproducible counts in
+Scripts: [`src/collection/scraping.py`](../src/collection/scraping.py) (download) and
+[`src/processing/retail_cleaning.py`](../src/processing/retail_cleaning.py) (cleaning) · Reproducible counts in
 [`data/processed/retail_cleaning_log.csv`](../data/processed/retail_cleaning_log.csv) ·
 Snapshot provenance in [`data/processed/retail_metadata.json`](../data/processed/retail_metadata.json)
 

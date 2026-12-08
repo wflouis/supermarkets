@@ -1,6 +1,6 @@
 # Open Food Facts: extraction, filtering and cleaning decisions
 
-Script: [`src/openfoodfacts.py`](../src/openfoodfacts.py) · Reproducible counts in
+Script: [`src/collection/openfoodfacts.py`](../src/collection/openfoodfacts.py) · Reproducible counts in
 [`data/processed/off_ch_cleaning_log.csv`](../data/processed/off_ch_cleaning_log.csv) ·
 Snapshot provenance in [`data/processed/off_ch_metadata.json`](../data/processed/off_ch_metadata.json)
 
@@ -74,7 +74,7 @@ were 0 out of 4.89 M lines.
 Versioning the extract freezes the snapshot we used. The full CSV exceeds GitHub's 100 MB
 limit. The extract's SHA-256 is stored in the metadata JSON.
 
-**E6. Aldi extension: German and Austrian entries** (`python src/openfoodfacts.py
+**E6. Aldi extension: German and Austrian entries** (`python -m src.collection.openfoodfacts
 aldi-ext`, `data/raw/off_aldi_ext_raw.parquet`).
 From the export downloaded on 2026-11-03, products **not** tagged Switzerland but tagged
 Germany or Austria (`en:germany`, `en:austria`) are extracted when their brand is one Aldi
@@ -95,7 +95,7 @@ column; German is detected in `matching.py`. Provenance (URL, download date, SHA
 `off_ch_metadata.json` under `aldi_extension`.
 
 **E8. Open Prices extension: non-Swiss entries of products with a price in Switzerland**
-(`python src/openfoodfacts.py openprices-ext`, `data/raw/off_openprices_ext_raw.parquet`).
+(`python -m src.collection.openfoodfacts openprices-ext`, `data/raw/off_openprices_ext_raw.parquet`).
 Of the EANs with a price in a Swiss shop on Open Prices
 ([`openprices_decisions.md`](openprices_decisions.md)), 177 are not in the Swiss extract.
 Their entries from any country are taken from the 2026-11-03 export (137 found) and

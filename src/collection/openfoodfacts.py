@@ -9,11 +9,11 @@ Pipeline (each step reads the previous step's output from disk):
                   data/processed/off_ch_metadata.json      snapshot provenance
 
 Usage:
-    python src/openfoodfacts.py all        # download + extract + clean
-    python src/openfoodfacts.py extract    # skip the download, reuse the CSV on disk
-    python src/openfoodfacts.py clean      # only re-run cleaning from off_ch_raw.parquet
-    python src/openfoodfacts.py aldi-ext        # E6/E7: DE/AT entries of Aldi brands + ingredients
-    python src/openfoodfacts.py openprices-ext  # E8: non-Swiss entries of Open Prices EANs
+    python -m src.collection.openfoodfacts all        # download + extract + clean
+    python -m src.collection.openfoodfacts extract    # skip the download, reuse the CSV on disk
+    python -m src.collection.openfoodfacts clean      # only re-run cleaning from off_ch_raw.parquet
+    python -m src.collection.openfoodfacts aldi-ext        # E6/E7: DE/AT entries of Aldi brands + ingredients
+    python -m src.collection.openfoodfacts openprices-ext  # E8: non-Swiss entries of Open Prices EANs
 
 Every filtering and cleaning rule is justified in docs/off_cleaning_decisions.md.
 The rule ids (F1, C1, ...) in the comments below refer to that document.
@@ -32,7 +32,7 @@ from pathlib import Path
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 

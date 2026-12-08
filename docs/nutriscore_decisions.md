@@ -1,9 +1,9 @@
 # Computed Nutri-Score: decisions
 
-Script: [`src/nutriscore.py`](../src/nutriscore.py) (algorithm and validation) · Applied in
-[`src/matching.py`](../src/matching.py) when `products_matched` is built (M12 of
+Script: [`src/processing/nutriscore.py`](../src/processing/nutriscore.py) (algorithm and validation) · Applied in
+[`src/processing/matching.py`](../src/processing/matching.py) when `products_matched` is built (M12 of
 [`matching_decisions.md`](matching_decisions.md)) · Reproducible validation with
-`python src/nutriscore.py validate` → `data/processed/nutriscore_validation.csv`
+`python -m src.processing.nutriscore validate` → `data/processed/nutriscore_validation.csv`
 
 The identifiers (S1, S2…) belong to this document.
 

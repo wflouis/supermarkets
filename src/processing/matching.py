@@ -9,7 +9,7 @@
                                                random sample of accepted matches for manual review
 
 Usage:
-    python src/matching.py
+    python -m src.processing.matching
 
 Neither shop publishes EANs, so matching is by brand and name (README, pass 2). Rules
 M1-M13 are justified in docs/matching_decisions.md. products_matched also carries the
@@ -28,11 +28,11 @@ from pathlib import Path
 import duckdb
 from rapidfuzz import fuzz
 
-from categories import add_category
-from nutriscore import add_nutriscore
-from scraping import _write_parquet
+from src.processing.categories import add_category
+from src.processing.nutriscore import add_nutriscore
+from src.collection.scraping import _write_parquet
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_DIR = ROOT / "data" / "processed"
 OFF_PATH = PROCESSED_DIR / "off_ch_clean.parquet"
 OFF_EXT_PATH = PROCESSED_DIR / "off_aldi_ext_clean.parquet"      # E6: DE/AT, Aldi brands

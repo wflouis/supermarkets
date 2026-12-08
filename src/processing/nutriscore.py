@@ -4,7 +4,7 @@ Fills the Nutri-Score for products that have a complete nutrition table but no
 Nutri-Score from Open Food Facts (mostly Volgshop, whose own table is used). The
 implementation is checked against the grades OFF computed itself.
 
-    python src/nutriscore.py validate    # compare with OFF grades -> data/processed/nutriscore_validation.csv
+    python -m src.processing.nutriscore validate    # compare with OFF grades -> data/processed/nutriscore_validation.csv
 
 matching.py calls add_nutriscore() when it builds products_matched. Rules (S1, S2, ...)
 are justified in docs/nutriscore_decisions.md.
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_DIR = ROOT / "data" / "processed"
 RAW_DIR = ROOT / "data" / "raw"
 

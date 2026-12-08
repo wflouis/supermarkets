@@ -12,10 +12,10 @@ Output (each run overwrites the previous snapshot):
     data/raw/<shop>_raw.parquet          one row per product, flattened, nothing cleaned
 
 Usage:
-    python src/scraping.py aldi
-    python src/scraping.py aldi-details   # ingredients, after retail_cleaning.py
-    python src/scraping.py volg
-    python src/scraping.py all
+    python -m src.collection.scraping aldi
+    python -m src.collection.scraping aldi-details   # ingredients, after retail cleaning
+    python -m src.collection.scraping volg
+    python -m src.collection.scraping all
 
 Politeness: one request per second, a descriptive User-Agent, and only paths that
 robots.txt allows (checked at start-up). No anti-bot circumvention.
@@ -44,7 +44,7 @@ from pathlib import Path
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
 
 USER_AGENT = "supermarkets-student-project/0.1 (academic research; https://github.com/wflouis/supermarkets)"

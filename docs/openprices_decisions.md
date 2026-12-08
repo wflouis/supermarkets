@@ -1,6 +1,6 @@
 # Open Prices: decisions
 
-Script: [`src/openprices.py`](../src/openprices.py) · Reproducible counts in
+Script: [`src/collection/openprices.py`](../src/collection/openprices.py) · Reproducible counts in
 [`data/processed/openprices_cleaning_log.csv`](../data/processed/openprices_cleaning_log.csv) ·
 Provenance in [`data/processed/openprices_metadata.json`](../data/processed/openprices_metadata.json)
 

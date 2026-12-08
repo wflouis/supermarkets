@@ -11,8 +11,8 @@ prices to the Swiss Open Food Facts table on EAN.
                   data/processed/openprices_metadata.json      snapshot provenance
 
 Usage:
-    python src/openprices.py all
-    python src/openprices.py clean      # re-run cleaning from openprices_raw.parquet
+    python -m src.collection.openprices all
+    python -m src.collection.openprices clean      # re-run cleaning from openprices_raw.parquet
 
 Rules (F1, C1, ...) are justified in docs/openprices_decisions.md.
 """
@@ -28,9 +28,9 @@ from pathlib import Path
 
 import duckdb
 
-from scraping import Client, _now, _write_parquet
+from .scraping import Client, _now, _write_parquet
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 
