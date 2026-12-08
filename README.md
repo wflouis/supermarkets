@@ -102,6 +102,8 @@ Every filter and its row count is documented in `docs/` (see below).
 Collection means obtaining records from each source. Processing covers the preparation after collection: it cleans the retailer catalogues, matches and joins the source tables, then adds derived fields. Some source-specific cleaning remains alongside its download code in `collection/`. Processing builds the dataset for analysis; it does not mean exploratory analysis or statistical modeling is finished. Those analyses are still to do in notebooks.
 
 For setup instructions and a quick start with `products_matched`, see [`docs/analysis_setup.md`](docs/analysis_setup.md).
+The planned analysis stages, model specifications, robustness checks and rubric mapping
+are in [`docs/analysis_plan.md`](docs/analysis_plan.md).
 
 ### Methods
 
