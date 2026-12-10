@@ -8,7 +8,7 @@ Provenance in [`data/processed/openprices_metadata.json`](../data/processed/open
 volunteers record prices from photos of shelf tags or receipts, linked to the product's
 EAN and to the shop (an OpenStreetMap location). ODbL licence, like OFF.
 
-It is used to get prices for **Migros and Coop**, which block scraping. Since every price
+It is used to get prices for **Migros, Coop, Lidl and Denner**, which block scraping. Since every price
 carries the EAN, the join with OFF is exact: the name matching used for Aldi and Volgshop is
 not needed.
 

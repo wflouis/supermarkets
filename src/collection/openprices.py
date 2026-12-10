@@ -1,6 +1,6 @@
 """Open Prices (prices.openfoodfacts.org): crowdsourced shelf and receipt prices.
 
-Adds prices for Migros and Coop, which block scraping, by joining community-reported
+Adds prices for Migros, Coop, Lidl and Denner, which block scraping, by joining community-reported
 prices to the Swiss Open Food Facts table on EAN.
 
     download  ->  data/raw/openprices_responses.jsonl.gz   every API response (gitignored)

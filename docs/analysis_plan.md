@@ -5,9 +5,11 @@
 This plan turns the project question in the README into a reproducible analysis and
 maps the work to the Data Analytics project requirements.
 
-**Research question:** Is there a measurable health premium in Swiss supermarket
-products, and does it vary by retailer, product category, or domestic versus imported
-origin?
+**Research question:** Among the packaged products in the integrated sample, how is
+regular price per 100 g or 100 ml associated with Nutri-Score after accounting for common
+category and observed retailer, and does the ordered association differ across observed
+retailer/source groups? Origin is a secondary, exploratory question restricted to
+comparable retailer-reported manufacture-origin data.
 
 **Primary outcome:** price in CHF per 100 g or per 100 ml. These are different
 measurement bases and will be analysed separately, never pooled as though they were
@@ -15,15 +17,16 @@ directly comparable.
 
 **Hypotheses**
 
-- **H1 — nutrition and price:** after controlling for common category and retailer,
-  price is associated with nutritional quality; in particular, products with worse
-  Nutri-Score grades (A to E) are expected to cost more per 100 g/ml.
-- **H2 — retailer differences:** the association between nutritional quality and price
-  differs between retailers.
-- **H3 — origin:** among products with usable origin data and comparable nutritional
-  quality, imported products cost more than domestic products. Test this primarily within
-  Volgshop because its retailer-supplied country-of-manufacture field is the most
-  comparable. Do not mix it indiscriminately with OFF ingredient-origin data.
+- **H1 — adjusted grade association:** after controlling for common category and retailer,
+  price differs across Nutri-Score grades. The primary categorical test is non-directional;
+  A is the better grade and E the worse grade. A price premium for healthier products would
+  imply higher adjusted prices at A than E, not the reverse.
+- **H2 — observed retailer heterogeneity:** the ordered A-to-E price trend differs among
+  the sampled retailer/source groups. Interpret this as sample heterogeneity only because
+  retailer and price source/date are partly confounded.
+- **H3 — origin (exploratory):** within Volgshop products with known manufacture origin,
+  imported and domestic products differ in adjusted price. Do not combine this with OFF
+  ingredient-origin labels or generalise beyond the tested sample.
 
 H1 and H2 are the primary analyses. H3 is explicitly exploratory because origin coverage
 is limited and the origin fields do not have identical meanings.
@@ -35,7 +38,8 @@ is limited and the origin fields do not have identical meanings.
    → common category available → final model samples. Report exclusions and counts by
    retailer and source at every step; verify counts from the current files rather than
    copying README counts into notebook output.
-2. Keep the product-retailer row as the observation. Where the same EAN is listed by more
+2. Keep the product-retailer row as the observation and report counts as rows, not unique
+  products. Where the same EAN is listed by more
    than one retailer, retain the rows for retailer comparisons but group by EAN for
    validation splits or uncertainty estimates to reduce leakage/dependence.
 3. Keep grams and millilitres separate. Show sample sizes for each analysis and do not
@@ -157,7 +161,7 @@ retailer or category.
 
 #### K-means clustering
 
-- Cluster products by standardised nutrient profile only (energy, fat, saturated fat,
+- Cluster product–retailer rows by standardised nutrient profile only (energy, fat, saturated fat,
   carbohydrates, sugars, fibre, protein and salt where complete). Do not use price,
   retailer or Nutri-Score as clustering inputs; compare these after clustering.
 - State the complete-case sample and scaling method. Select candidate *k* using both an
@@ -206,14 +210,27 @@ expected/planned; do not present future analyses as completed findings.
 | Public GitHub extra credit | Provide and verify the repository URL in the presentation; ensure the submitted material is reproducible and contains no credentials |
 
 ## Immediate checkpoints
+## Project status and immediate checkpoints
+
+The three analysis notebooks and the PostgreSQL import/verification workflow are present,
+but their presence is not proof of a successful current run. During the latest review,
+PostgreSQL was not accepting connections on localhost:5432, so the EDA could not load its
+source data. Existing notebook narrative/output is therefore provisional, not verified
+against the current database contents. The EDA chart's missing `price_df`/`grade_order`
+definitions have been repaired; modelling clusters now separate gram- and millilitre-based
+profiles and include a seed-stability check. These changes still require a fresh top-to-bottom
+run.
 
 1. Confirm with the lecturer whether PostgreSQL is accepted in place of the literal SQLite
   minimum. The notebooks follow the PostgreSQL-only instruction; this criterion remains a
   compliance risk unless the lecturer confirms the substitution.
 2. Confirm team names/roles and review the match-review sample and rule-based category
    decisions as a team.
-3. Reconcile dataset formats/counts in README and setup instructions with the files
-   actually committed.
-4. Build and verify the database import and connection notebooks before relying on them.
-5. Implement EDA, then freeze the analysis sample and model specifications before
-   interpreting results.
+3. Start PostgreSQL and verify the target database/volume before loading. Run the destructive
+  import only when it is safe to recreate the tables; require every import verification check
+  to pass.
+4. Reconcile current database row counts with the processed files and refresh all three
+  analysis notebooks from a clean kernel; save outputs and record the run date.
+5. Review the refreshed results, including the raw-price sensitivity, unit-separated cluster
+  stability, influence flags, rank-deficiency warnings, and source/date limitations. Freeze
+  the analysis sample and model specification before writing final conclusions.

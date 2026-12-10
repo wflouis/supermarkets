@@ -211,15 +211,15 @@ Poznámky k importu:
 - Více produktů může ukazovat na stejný `off_code` (stejný výrobek ve více obchodech): 816
   odkazů na 790 různých EAN. Vztah je tedy n:1.
 - Parquet čte přímo DuckDB (`SELECT * FROM 'file.parquet'`) nebo pandas
-  (`pd.read_parquet`). `requirements.txt` zatím obsahuje jen `duckdb` a `rapidfuzz`; pro
-  PostgreSQL bude potřeba přidat `sqlalchemy` a `psycopg`.
+  (`pd.read_parquet`). Aktuální `requirements.txt` obsahuje DuckDB, SQLAlchemy a PostgreSQL
+  ovladače (`psycopg` i `psycopg2`); instalace se provádí přes `pip install -r requirements.txt`.
 
 Užitečný kontrolní dotaz po importu (mělo by vyjít 1 045):
 
 ```sql
 SELECT count(*)
 FROM products p JOIN nutrition n USING (product_id)
-WHERE n.nutriscore_grade IS NOT NULL AND p.category_id IS NOT NULL;
+WHERE n.nutriscore_grade IS NOT NULL AND p.category_common IS NOT NULL;
 ```
 
 ## 5. Jak data znovu vygenerovat

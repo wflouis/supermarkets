@@ -22,7 +22,7 @@ CREATE TABLE off_products (
     nutriscore_score  INTEGER,
     nova_group        SMALLINT,
     origin_status     TEXT,
-    -- + nutrients, for clustering on all 88 988 products in SQL
+    -- Nutrient values are retained for analysis; gram- and millilitre-based profiles must not be pooled for clustering.
     is_organic        BOOLEAN,
     energy_kj         DOUBLE PRECISION,
     fat               DOUBLE PRECISION,

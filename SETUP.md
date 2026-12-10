@@ -54,7 +54,7 @@ Open [notebooks/db/import_to_db.ipynb](notebooks/db/import_to_db.ipynb) in VS Co
 
 Then run [notebooks/db/db_connection_check.ipynb](notebooks/db/db_connection_check.ipynb) to confirm the connection and display a few product rows.
 
-**Warning:** the import notebook recreates its database tables, deleting any existing data. The notebook has not been verified end-to-end, so check the cell outputs for errors.
+**Warning:** the import notebook drops and recreates its tables, deleting any existing data in those tables. Verify that the configured database/volume is the intended target before running it. The notebook includes row-count checks, but this workspace's current PostgreSQL server was unreachable, so a fresh end-to-end import has not been verified here.
 
 ## 4. Run SQL
 
