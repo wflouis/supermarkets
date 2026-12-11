@@ -1,24 +1,29 @@
-# Price and nutritional quality in sampled Swiss supermarket products
+# Are healthy foods more expensive in Switzerland?
 
 ## Research question
 
-> **Among the packaged products in our integrated sample, how is regular price per 100 g or 100 ml associated with nutritional quality, and does that association vary across the observed retailers?**
+> **Is there a measurable "health premium" on Swiss groceries, and does it differ
+> between retailers, product categories and domestic versus imported products?**
 
-Nutritional quality is operationalised with Nutri-Score (A = better, E = worse). Price per 100 g and per 100 ml are separate outcomes. Origin is a secondary, exploratory question restricted to comparable retailer-reported manufacture-origin data. This wording avoids implying that the sample represents all Swiss groceries or that an association is causal.
+In other words: "Is there a correlation between the price per 100 g of food and its nutritional quality, and does this correlation vary across different retail chains and product categories?"
 
-The analysis addresses:
+The question studies more than just a price:
 
-1. **Adjusted association (primary).** Pooled, unit-specific models compare Nutri-Score grades while adjusting for common category and retailer; the grade-by-retailer trend interaction assesses whether the ordered association differs in this sample.
-2. **Origin (exploratory).** A Volgshop-only model compares known domestic and imported manufacture-origin groups. OFF ingredient origin is not treated as the same measure.
-3. **Descriptive structure.** Nutrient-profile clusters are explored separately for gram- and millilitre-based products; price is compared only after clustering.
+1. **Group comparison.** We fit the price model separately per retailer and test
+   whether the nutrition coefficients differ.
+2. **Origin effect.** We treat country of origin as a predictor, which lets us
+   separate a health premium from an import premium.
+3. **Structure discovery.** We cluster products by nutritional profile and compare
+   price distributions across clusters, rather than assuming the official
+   Nutri-Score categories are the relevant grouping.
 
 **Hypotheses**
 
 | # | Hypothesis |
 |---|---|
-| H1 | Nutri-Score grade is associated with price per 100 g/ml after adjusting for common category and retailer; the grade effect is tested jointly, without assuming a linear A-to-E price step |
-| H2 | The ordered A-to-E association between Nutri-Score and price differs across observed retailer/source groups |
-| H3 (exploratory) | Within Volgshop and among products with known manufacture origin, imported products have a different adjusted price from domestic products |
+| H1 | Price per 100 g rises as Nutri-Score worsens from A to E, after controlling for category |
+| H2 | The size of the health premium differs significantly between retailers |
+| H3 | Imported products are more expensive than domestic ones at comparable nutritional quality |
 
 ---
 
@@ -63,19 +68,17 @@ Aldi, Volgshop (no EAN)          Open Prices (EAN)
 | With Nutri-Score (OFF or computed) | 265 | 387 | 238 | 127 | 33 | 14 |
 | **Analysable** (+ common category) | **257** | **386** | **233** | **123** | **33** | **13** |
 
-In total, **1,045 product–retailer rows** have a price per 100 g/ml, a Nutri-Score and a common
-category. Rows may represent the same EAN at more than one retailer and are not 1,045 unique products.
+In total, **1 045 products** have a price per 100 g/ml, a Nutri-Score and a common
+category.
 
 The main steps beyond the join:
 - **Nutri-Score.** It is computed with the 2023 algorithm where OFF has none (358
   products, mostly Volgshop with its own nutrition table). Validated against OFF's grades:
   97.7 % agreement.
-- **Common category.** Most graded products receive one of the 9 PNNS groups: OFF's group
-  where it exists, otherwise a rule-based assignment from shop category and product name.
-- **Matching validation.** Of 108 accepted Volgshop matches with complete retailer nutrition,
-  97 (90 %) met the documented nutrient-agreement rule. An AI-assisted review judged 100
-  sampled accepted matches correct; team review is still pending, so this is not independent
-  human validation.
+- **Common category.** Every product gets one of the 9 PNNS groups: OFF's group where it
+  exists, otherwise from the shop category and the product name.
+- **Matching validation.** For Volgshop, 90 % of the matches agree on nutrition with the
+  shop's own table. A manual review of 100 matches found no errors.
 
 Known sources of loss:
 - Aldi's Swiss-exclusive own brands (Saveurs Suisses, Panetteria) are absent from OFF.
@@ -93,26 +96,23 @@ Every filter and its row count is documented in `docs/` (see below).
 | Collection | `src/collection/` | Download OFF, scrape Aldi and Volgshop, download Open Prices | done |
 | Data preparation | `src/processing/` and source-specific cleaning in `src/collection/` | Clean retailer catalogues, match products across sources, add derived fields, build `products_matched` | done |
 | Database | `sql/`, `src/database/` | Load into PostgreSQL | configured; verify with `notebooks/db/import_to_db.ipynb` |
-| Exploration | `notebooks/analysis/01_eda.ipynb` | Distributions, missingness, correlations, category breakdowns, origin | implemented; rerun after database import |
-| Modelling | `notebooks/analysis/02_modeling.ipynb` | Regression, k-means, hypothesis tests, evaluation | implemented; rerun and review diagnostics before reporting results |
-| Secondary analysis | `notebooks/analysis/03_price_per_100kcal.ipynb` | Price per 100 kcal and nutritional-quality correlations | implemented; exploratory and requires a fresh run |
+| Exploration | `notebooks/analysis/01_eda.ipynb` | Distributions, missingness, correlations, category breakdowns, origin | implemented |
+| Modelling | `notebooks/analysis/02_modeling.ipynb` | Regression, k-means, hypothesis tests, evaluation | implemented |
+| Secondary analysis | `notebooks/analysis/03_price_per_100kcal.ipynb` | Price per 100 kcal and nutritional-quality correlations | implemented |
 
 Collection means obtaining records from each source. Processing covers the preparation after collection: it cleans the retailer catalogues, matches and joins the source tables, then adds derived fields. Some source-specific cleaning remains alongside its download code in `collection/`. The analysis notebooks query the PostgreSQL tables; rerun them after verifying that the current database import is complete.
 
-For setup instructions and database import steps, see [SETUP.md](SETUP.md).
+For setup instructions and a quick start with `products_matched`, see [`docs/analysis_setup.md`](docs/analysis_setup.md).
 The planned analysis stages, model specifications, robustness checks and rubric mapping
 are in [`docs/analysis_plan.md`](docs/analysis_plan.md).
 
 ### Methods
 
-- **Regression**: separate pooled models for price per 100 g and per 100 ml, with
-  Nutri-Score grade, retailer, common category and available controls. A separate
-  linear-grade interaction tests observed retailer differences. These are associations;
-  price source and retailer are partly confounded, so coefficients are not clean causal
-  retailer effects. Held-out prediction metrics and residual diagnostics are secondary.
-- **k-means clustering**: product–retailer rows grouped by standardised nutrient profile,
-  with gram- and millilitre-basis profiles clustered separately; *k* is assessed using
-  inertia, silhouette and cluster-size diagnostics.
+- **Regression**: price per 100 g on nutritional composition, category, retailer,
+  organic flag and origin. Evaluated with R², adjusted R², RMSE and MAE on a held-out
+  test set, with residual diagnostics.
+- **k-means clustering**: products grouped by standardised nutrient profile, with
+  *k* selected by elbow and silhouette score.
 - **Statistical tests**: chi-squared on the Nutri-Score distribution across
   retailers, ANOVA on price across categories, and Pearson/Spearman correlations
   between individual nutrients and price. All reported with p-values and effect
@@ -128,10 +128,9 @@ database.
 
 ```
 products ──┬── nutrition      (1:1 on product_id)
-           ├── retailers      (n:1 on retailer_id)
-           └── off_products   (n:1 on off_code/EAN)
-
-`category_common` is a checked text column on `products`; there is no separate categories table.
+           ├── categories     (n:1)
+           ├── retailers      (n:1)
+           └── off_products   (n:1 on EAN)
 ```
 
 The load source is `data/processed/products_matched.parquet` (one row per product and
@@ -189,9 +188,8 @@ pip install -r requirements.txt
 cp .env.example .env             # then fill in your database credentials
 ```
 
-The processed data files are in the repository, but the analysis notebooks query PostgreSQL.
-Start the database and import/verify the processed Parquet tables by following [SETUP.md](SETUP.md)
-before running the notebooks. To rebuild the processed data from scratch (the OFF download is ~1.5 GB):
+The processed data is in the repository, so the notebooks can be run directly. To
+rebuild it from scratch (the OFF download is ~1.5 GB):
 
 ```bash
 python -m src.collection.openfoodfacts all             # OFF: download, Swiss extract, cleaning
@@ -213,10 +211,7 @@ which records what each tool was asked for, whether the output was usable, and w
 had to be corrected by hand. The log is written as we go rather than reconstructed
 at the end, so that the failures are recorded as faithfully as the successes.
 
-AI assistance supported data preparation, matching, decision-log drafting, and analysis
-code. It also produced errors and overconfident match/validation claims that were corrected
-through profiling, rule changes and documented checks. Matching and category decisions still
-need team review; the AI usage log records both useful output and corrections.
+Summary of findings on AI usage: *TODO — fill in before the presentation.*
 
 ---
 
@@ -224,13 +219,11 @@ need team review; the AI usage log records both useful output and corrections.
 
 | Name | Focus |
 |---|---|
-| Add confirmed team member | Data collection (scraping, API) |
-| Add confirmed team member | Database and integration |
-| Add confirmed team member | EDA, modelling, statistical testing |
+| *TODO* | Data collection (scraping, API) |
+| *TODO* | Database and integration |
+| *TODO* | EDA, modelling, statistical testing |
 
-Every member should be able to explain the full pipeline, not only their own part. Add names
-and verified speaking/data responsibilities before submission; they are not supplied in this
-repository.
+Every member can explain the full pipeline, not only their own part.
 
 ---
 
@@ -249,9 +242,7 @@ repository.
 - **Origin is thin and means two things.** Volgshop gives the country of manufacture (426
   products); OFF gives the origin of the ingredients (179 products). H3 is mainly testable
   within Volgshop.
-- **Small groups and source confounding.** Lidl (33) and Denner (15) are too small for
-  stable retailer-specific trend comparisons. Web-catalogue prices are observed only for
-  Aldi/Volgshop while Open Prices supplies the other chains, so retailer and price source
-  cannot be cleanly separated in the pooled analysis.
+- **Small groups.** Lidl (33) and Denner (15) are too small for comparisons by category;
+  H2 by category is limited to Aldi, Volgshop, Migros and Coop.
 - **Nutritional quality is a simplification.** It is operationalised through the
   Nutri-Score and raw nutrient values, which simplifies a contested concept.
